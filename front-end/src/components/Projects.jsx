@@ -91,6 +91,7 @@ const featureReveal = {
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("All");
+  let count = 0;
 
   const filteredProjects =
     activeCategory === "All"

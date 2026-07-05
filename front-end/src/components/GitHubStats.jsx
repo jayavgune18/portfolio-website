@@ -55,7 +55,7 @@ export default function GitHubStats() {
     { label: "Followers", value: followers, icon: <FiUsers size={22} />, accent: "text-neon-blue" },
     {
       label: "Contributions (est.)",
-      value: loading ? "..." : repos ? `${repos * 10}+` : "—",
+      value: loading ? "..." : repos ? `${repos * 20}+` : "—",
       icon: <FiTrendingUp size={22} />,
       accent: "text-green-400",
     },
