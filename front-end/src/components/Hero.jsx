@@ -148,7 +148,7 @@ export default function Hero() {
     delay: Math.random() * 8,
     driftX: (Math.random() - 0.5) * 40,
     driftY: (Math.random() - 0.5) * 40,
-    hue: Math.random() > 0.5 ? 187 : Math.random() > 0.5 ? 239 : 300, // cyan / indigo / pink
+    hue: Math.random() > 0.5 ? 187 : 198, // cyan / sky blue
   }));
 
   // Icon badges that orbit the profile
@@ -291,7 +291,7 @@ export default function Hero() {
                 <span
                   className="text-2xl md:text-3xl font-bold font-outfit text-transparent bg-clip-text"
                   style={{
-                    backgroundImage: `linear-gradient(135deg, #06b6d4, #6366f1)`,
+                    backgroundImage: `linear-gradient(135deg, #06b6d4, #38bdf8)`,
                   }}
                 >
                   {displayText}
@@ -477,7 +477,7 @@ export default function Hero() {
                 animate={{ y: [0, -4, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
               >
-                <span className="text-sm font-bold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #6366f1, #a78bfa)" }}>
+                <span className="text-sm font-bold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #06b6d4, #38bdf8)" }}>
                   CS Student
                 </span>
               </motion.div>
