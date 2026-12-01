@@ -8,36 +8,60 @@ const spring = { type: "spring", stiffness: 200, damping: 16 };
 
 const categories = ["All", "Full Stack", "AI/ML", "Web App"];
 
+
 const projects = [
   {
     id: 1,
-    title: "AI-Based Reconciliation System",
+    title: "ReconcileAI Pro",
     description:
-      "Automated financial transaction matching using Levenshtein Distance, Jaro-Winkler, and N-Gram Similarity algorithms. Features fraud detection, JWT authentication, RBAC, and automated PDF/Excel report generation.",
+      "Advanced MERN-based financial reconciliation engine that cross-verifies payment gateway settlements against internal ledgers. Identifies matched, mismatched, duplicate, and orphan transactions with fuzzy matching algorithms, fraud detection, and automated reporting.",
     image: "https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80",
-    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "RBAC", "AI"],
+    tags: ["React.js", "TypeScript", "Node.js", "Express.js", "MongoDB", "Redis", "BullMQ", "Razorpay", "JWT"],
     category: "Full Stack",
     github: "https://github.com/jayavgune18/Ai-Based-reconciliation-system",
     live: "https://ai-based-reconciliation-system-frontend.onrender.com",
     color: "from-neon-cyan to-neon-blue",
     features: [
-      "Fuzzy matching algorithms",
-      "Fraud detection engine",
-      "JWT Authentication",
-      "Role-Based Access Control",
-      "PDF & Excel Reports",
+      "AI-powered fuzzy transaction matching",
+      "Fraud and duplicate detection",
+      "JWT Authentication & RBAC",
+      "Razorpay payment integration",
+      "Redis caching & BullMQ background jobs",
+      "PDF & Excel audit reports",
+      "HMAC-SHA256 signature verification",
     ],
   },
   {
     id: 2,
+    title: "SPPU SmartPrep AI",
+    description:
+      "AI-powered exam preparation platform for SPPU engineering students featuring previous year question paper analysis, repeated question prediction, AI-generated model answers, mock tests, and personalized AI tutoring.",
+    image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80",
+    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini API", "Razorpay", "JWT"],
+    category: "AI/ML",
+    github: "#",
+    live: "#",
+    color: "from-neon-blue to-neon-purple",
+    features: [
+      "Previous Year Question Paper Analysis",
+      "AI-powered Question Prediction",
+      "Gemini 2.5 Flash Integration",
+      "AI-generated Study Notes & Answers",
+      "AI Tutor & Mock Tests",
+      "JWT Authentication",
+      "Razorpay Payments & PDF Invoices",
+    ],
+  },
+  {
+    id: 3,
     title: "AI Expense Receipt Scanner",
     description:
-      "Full-stack expense management platform with OCR receipt scanning, AI-powered duplicate detection, analytics dashboard, Docker Compose deployment, and email notifications.",
+      "Full-stack expense management platform with OCR receipt scanning, AI-powered duplicate detection, analytics dashboard, Docker Compose deployment, and automated email notifications.",
     image: "https://images.unsplash.com/photo-1554224154-26032ffc0d07?w=600&q=80",
-    tags: ["React.js", "Node.js", "MongoDB", "OCR", "Docker", "Cloudinary", "Tailwind CSS"],
+    tags: ["React.js", "Node.js", "Express.js", "MongoDB", "OCR", "Docker", "Cloudinary", "Tailwind CSS"],
     category: "AI/ML",
     github: "https://github.com/jayavgune18/AI-Expense-Receipt-Scanner",
-    live: "#",
+    live: "https://ai-expense-receipt-scanner-frontend.onrender.com/",
     color: "from-neon-purple to-neon-pink",
     features: [
       "OCR receipt scanning",
@@ -48,26 +72,29 @@ const projects = [
     ],
   },
   {
-    id: 3,
-    title: "GitHub Profile Detective",
+    id: 4,
+    title: "AI Chat Assistant",
     description:
-      "Real-time GitHub analytics application that retrieves repositories, followers, stars, and profile insights using the GitHub REST API with optimized API handling and a responsive UI.",
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=600&q=80",
-    tags: ["React.js", "GitHub API", "REST API", "JavaScript", "Tailwind CSS"],
-    category: "Web App",
-    github: "https://github.com/jayavgune18/gitHub-Profile-Detective",
-    live: "https://githubprofile-detective.netlify.app",
+      "Full-stack AI conversational application powered by OpenAI API. Supports persistent conversations, thread switching, Markdown rendering, and secure backend API integration.",
+    image: "https://images.unsplash.com/photo-1677442136019-21780ecad995?w=600&q=80",
+    tags: ["React.js", "Vite", "Express.js", "Node.js", "MongoDB", "OpenAI API"],
+    category: "AI/ML",
+    github: "#",
+    live: "#",
     color: "from-neon-pink to-neon-purple",
     features: [
-      "Real-time GitHub data",
-      "Profile analytics",
-      "Repository insights",
-      "Fast API fetching",
-      "Responsive UI",
+      "OpenAI API Integration",
+      "AI-powered Conversations",
+      "Persistent Chat History",
+      "Conversation Thread Switching",
+      "Markdown Rendering",
+      "Responsive Chat Interface",
+      "RESTful Backend",
     ],
   },
-  
 ];
+
+
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -92,7 +119,7 @@ const featureReveal = {
 
 export default function Projects() {
   const [activeCategory, setActiveCategory] = useState("All");
-  
+
   const filteredProjects =
     activeCategory === "All"
       ? projects
@@ -129,11 +156,10 @@ export default function Projects() {
             <motion.button
               key={cat}
               onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium font-inter transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-neon-cyan/50 ${
-                activeCategory === cat
-                  ? "bg-gradient-to-r from-neon-cyan/20 to-neon-purple/20 text-white border border-neon-cyan/30"
-                  : "glass-panel text-white/50 hover:text-white hover:border-white/20"
-              }`}
+              className={`px-5 py-2.5 rounded-full text-sm font-medium font-inter transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-neon-cyan/50 ${activeCategory === cat
+                ? "bg-gradient-to-r from-neon-cyan/20 to-neon-purple/20 text-white border border-neon-cyan/30"
+                : "glass-panel text-white/50 hover:text-white hover:border-white/20"
+                }`}
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.92 }}
               layout
