@@ -2,7 +2,7 @@ import { useState, useEffect, useCallback, useRef } from "react";
 import { motion, useScroll, useTransform, useMotionValue, useSpring } from "framer-motion";
 import { Link as ScrollLink } from "react-scroll";
 import { FiArrowDown, FiGithub, FiLinkedin, FiInstagram, FiArrowRight } from "react-icons/fi";
-import profile from "../assets/profile.jpeg";
+import profile from "../assets/profile.png";
 import { useTheme } from "../hooks/useTheme";
 import ScrambleText from "./ui/ScrambleText";
 import MagneticButton from "./ui/MagneticButton";
@@ -379,108 +379,189 @@ export default function Hero() {
             </motion.div>
           </motion.div>
 
-          {/* ─── Right - Profile Image with 3D Tilt & Orbit Badges ─── */}
+          {/* ─── Right – Hexagon Portrait + Rotating Rings ─── */}
           <motion.div
-            className="flex-shrink-0"
-            style={{
-              rotateX,
-              rotateY,
-              transformStyle: "preserve-3d",
-              perspective: 1000,
-            }}
+            className="flex-shrink-0 flex items-center justify-center"
+            style={{ rotateX, rotateY, transformStyle: "preserve-3d", perspective: 1000 }}
             variants={scaleIn}
             initial="hidden"
             animate="visible"
           >
-            <div className="relative">
-              {/* Subtle glow behind image */}
+            <div className="relative flex items-center justify-center" style={{ width: 380, height: 420 }}>
+
+              {/* ── Outer rotating dashed ring ── */}
               <motion.div
-                className="absolute -inset-4 rounded-full bg-gradient-to-br from-neon-cyan/20 via-neon-purple/10 to-transparent blur-2xl"
-                animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute rounded-full"
+                style={{
+                  width: 370, height: 370,
+                  border: "1px dashed rgba(6,182,212,0.25)",
+                  top: "50%", left: "50%",
+                  translate: "-50% -50%",
+                }}
+                animate={{ rotate: 360 }}
+                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
               />
 
-              {/* Clean circular frame */}
-              <div className="relative w-72 h-72 lg:w-80 lg:h-80">
-                {/* Gradient border ring */}
-                <div className="absolute inset-0 rounded-full bg-gradient-to-br from-neon-cyan via-neon-purple to-neon-blue p-[3px]">
-                  <div className={`w-full h-full rounded-full ${isLight ? 'bg-white' : 'bg-dark-bg'}`} />
-                </div>
+              {/* ── Inner rotating solid ring ── */}
+              <motion.div
+                className="absolute rounded-full"
+                style={{
+                  width: 310, height: 310,
+                  border: "1px solid rgba(99,102,241,0.2)",
+                  top: "50%", left: "50%",
+                  translate: "-50% -50%",
+                }}
+                animate={{ rotate: -360 }}
+                transition={{ duration: 14, repeat: Infinity, ease: "linear" }}
+              />
 
-                {/* Image */}
-                <div className="absolute inset-[4px] rounded-full overflow-hidden">
-                  <div className={`absolute inset-0 bg-gradient-to-t ${isLight ? 'from-white/40' : 'from-dark-bg/40'} via-transparent to-transparent z-10`} />
-                  <img
-                    src={profile}
-                    alt="Jay Avgune"
-                    className="w-full h-full object-cover"
-                    onError={(e) => {
-                      e.target.src = "https://via.placeholder.com/320?text=JA";
-                    }}
-                  />
-                </div>
+              {/* ── Spinning conic glow behind hex ── */}
+              <motion.div
+                className="absolute rounded-full"
+                style={{
+                  width: 280, height: 280,
+                  top: "50%", left: "50%",
+                  translate: "-50% -50%",
+                  background: "conic-gradient(from 0deg, #06b6d4 0%, transparent 40%, #818cf8 60%, transparent 100%)",
+                  filter: "blur(18px)",
+                  opacity: 0.35,
+                }}
+                animate={{ rotate: 360 }}
+                transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+              />
 
-                {/* Status indicator dot */}
-                <motion.div
-                  className="absolute bottom-6 right-6 z-20"
-                  animate={{ scale: [1, 1.2, 1] }}
-                  transition={{ duration: 2, repeat: Infinity }}
-                >
-                  <span className="relative flex h-4 w-4">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
-                    <span className={`relative inline-flex rounded-full h-4 w-4 bg-green-500 ring-2 ${isLight ? 'ring-white' : 'ring-dark-bg'}`} />
-                  </span>
-                </motion.div>
+              {/* ── Hexagon photo frame ── */}
+              <div
+                className="relative z-10"
+                style={{
+                  width: 250,
+                  height: 250,
+                  clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
+                  overflow: "hidden",
+                }}
+              >
+                {/* inner glow border via box shadow workaround */}
+                <div
+                  style={{
+                    position: "absolute", inset: 0,
+                    clipPath: "polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)",
+                    background: "linear-gradient(135deg, rgba(6,182,212,0.3), rgba(99,102,241,0.3))",
+                    zIndex: 1,
+                  }}
+                />
+                <img
+                  src={profile}
+                  alt="Jay Avgune"
+                  style={{
+                    width: "100%", height: "100%",
+                    objectFit: "cover", objectPosition: "top",
+                    display: "block",
+                  }}
+                  onError={(e) => { e.target.src = "https://via.placeholder.com/250?text=JA"; }}
+                />
+                {/* bottom fade */}
+                <div
+                  style={{
+                    position: "absolute", inset: 0, zIndex: 2,
+                    background: "linear-gradient(to top, rgba(2,11,18,0.5) 0%, transparent 50%)",
+                  }}
+                />
               </div>
 
-              {/* ─── Orbiting tech badges ─── */}
-              {orbitBadges.map((badge, i) => (
-                <motion.div
-                  key={badge.label}
-                  className="absolute z-20"
-                  style={{ transformStyle: "preserve-3d" }}
-                  animate={{
-                    rotate: [0, 360],
-                  }}
-                  transition={{
-                    duration: 12,
-                    repeat: Infinity,
-                    ease: "linear",
-                    delay: i * 4,
-                  }}
-                >
-                  <motion.div
-                    className="px-3 py-1.5 rounded-full glass-panel border border-white/10 backdrop-blur-sm whitespace-nowrap"
-                    style={{
-                      transform: `rotate(${badge.angle}deg) translateY(-130px)`,
-                      transformStyle: "preserve-3d",
-                    }}
-                    whileHover={{ scale: 1.15 }}
-                  >
-                    <span className={`text-xs font-bold bg-gradient-to-r ${badge.color} bg-clip-text text-transparent`}>
-                      {badge.label}
-                    </span>
-                  </motion.div>
-                </motion.div>
-              ))}
-
-              {/* Floating badges */}
+              {/* ── Dot accent on ring (top) ── */}
               <motion.div
-                className="absolute -bottom-3 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full glass-panel border border-white/10 backdrop-blur-sm z-20"
-                animate={{ y: [0, -6, 0] }}
+                className="absolute rounded-full z-20"
+                style={{
+                  width: 10, height: 10,
+                  background: "#06b6d4",
+                  boxShadow: "0 0 12px 4px rgba(6,182,212,0.6)",
+                  top: "50%", left: "50%",
+                  transformOrigin: "0 0",
+                }}
+                animate={{ rotate: 360 }}
+                transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
+                // position on the spinning ring radius ~155px
+              >
+                <div style={{ position: "absolute", top: "-155px", left: "-5px", width: 10, height: 10, borderRadius: "50%", background: "#06b6d4", boxShadow: "0 0 10px 3px rgba(6,182,212,0.7)" }} />
+              </motion.div>
+
+              {/* ── Dot accent on ring (bottom) ── */}
+              <motion.div
+                className="absolute rounded-full z-20"
+                style={{ top: "50%", left: "50%", transformOrigin: "0 0" }}
+                animate={{ rotate: -360 }}
+                transition={{ duration: 9, repeat: Infinity, ease: "linear" }}
+              >
+                <div style={{ position: "absolute", top: "-130px", left: "-4px", width: 8, height: 8, borderRadius: "50%", background: "#818cf8", boxShadow: "0 0 10px 3px rgba(129,140,248,0.7)" }} />
+              </motion.div>
+
+              {/* ── Floating badge: Tech Stack ── */}
+              <motion.div
+                className="absolute z-30 px-3 py-2 rounded-xl backdrop-blur-sm"
+                style={{
+                  top: 30, right: 10,
+                  background: "rgba(6,182,212,0.1)",
+                  border: "1px solid rgba(6,182,212,0.3)",
+                  boxShadow: "0 4px 16px rgba(6,182,212,0.15)",
+                }}
+                animate={{ y: [0, -7, 0] }}
                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
               >
-                <span className="text-sm font-bold text-gradient">4+ Projects</span>
+                <p className="text-[10px] text-white/40 font-inter uppercase tracking-widest">Stack</p>
+                <p className="text-sm font-bold text-white font-outfit">MERN</p>
               </motion.div>
+
+              {/* ── Floating badge: Projects ── */}
               <motion.div
-                className="absolute -top-3 -right-3 px-4 py-2 rounded-full glass-panel border border-white/10 backdrop-blur-sm z-20"
-                animate={{ y: [0, -4, 0] }}
+                className="absolute z-30 px-3 py-2 rounded-xl backdrop-blur-sm"
+                style={{
+                  bottom: 50, left: 5,
+                  background: "rgba(99,102,241,0.1)",
+                  border: "1px solid rgba(99,102,241,0.3)",
+                  boxShadow: "0 4px 16px rgba(99,102,241,0.15)",
+                }}
+                animate={{ y: [0, -6, 0] }}
                 transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 1 }}
               >
-                <span className="text-sm font-bold text-transparent bg-clip-text" style={{ backgroundImage: "linear-gradient(135deg, #06b6d4, #38bdf8)" }}>
-                  CS Student
-                </span>
+                <p className="text-[10px] text-white/40 font-inter uppercase tracking-widest">Projects</p>
+                <p className="text-sm font-bold text-white font-outfit">4+</p>
               </motion.div>
+
+              {/* ── Floating badge: Status ── */}
+              <motion.div
+                className="absolute z-30 bottom-28 right-4 flex items-center gap-2 px-3 py-2 rounded-xl backdrop-blur-sm"
+                style={{
+                  background: "rgba(16,185,129,0.1)",
+                  border: "1px solid rgba(16,185,129,0.3)",
+                }}
+                animate={{ y: [0, -5, 0] }}
+                transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+              >
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500" />
+                </span>
+                <p className="text-xs font-bold text-green-400 font-inter">Available</p>
+              </motion.div>
+
+              {/* ── Floating code snippet ── */}
+              <motion.div
+                className="absolute z-30 bottom-16 left-0 px-3 py-2 rounded-lg backdrop-blur-sm font-mono"
+                style={{
+                  background: "rgba(2,11,18,0.7)",
+                  border: "1px solid rgba(6,182,212,0.15)",
+                  fontSize: 11,
+                  whiteSpace: "nowrap",
+                }}
+                animate={{ y: [0, -4, 0], opacity: [0.7, 1, 0.7] }}
+                transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+              >
+                <span style={{ color: "#818cf8" }}>const</span>
+                <span style={{ color: "#fff" }}> dev </span>
+                <span style={{ color: "#06b6d4" }}>= </span>
+                <span style={{ color: "#34d399" }}>"Jay"</span>
+              </motion.div>
+
             </div>
           </motion.div>
         </div>
