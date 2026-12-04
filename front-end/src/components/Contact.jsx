@@ -181,9 +181,9 @@ export default function Contact() {
                       type={field.type}
                       name={field.name}
                       required
-                      className="w-full px-5 py-3.5 bg-white/[0.03] border border-white/5 rounded-xl text-white placeholder:text-white/20 font-inter text-sm focus:outline-none focus:border-neon-cyan/30 focus:bg-white/[0.05] transition-all"
+                      className="w-full px-5 py-3.5 bg-white/[0.03] border border-white/10 rounded-xl text-white placeholder:text-white/25 font-inter text-sm focus:outline-none focus:border-[#0866FF]/60 focus:bg-white/[0.05] transition-all"
                       placeholder={field.placeholder}
-                      whileFocus={{ scale: 1.01, borderColor: "rgba(6, 182, 212, 0.3)" }}
+                      whileFocus={{ scale: 1.01, borderColor: "rgba(8, 102, 255, 0.6)" }}
                     />
                   </motion.div>
                 ))}
@@ -196,16 +196,17 @@ export default function Contact() {
                     name="message"
                     rows="5"
                     required
-                    className="w-full px-5 py-3.5 bg-white/[0.03] border border-white/5 rounded-xl text-white placeholder:text-white/20 font-inter text-sm focus:outline-none focus:border-neon-cyan/30 focus:bg-white/[0.05] transition-all resize-none"
+                    className="w-full px-5 py-3.5 bg-white/[0.03] border border-white/10 rounded-xl text-white placeholder:text-white/25 font-inter text-sm focus:outline-none focus:border-[#0866FF]/60 focus:bg-white/[0.05] transition-all resize-none"
                     placeholder="Tell me about your project..."
-                    whileFocus={{ scale: 1.01, borderColor: "rgba(6, 182, 212, 0.3)" }}
+                    whileFocus={{ scale: 1.01, borderColor: "rgba(8, 102, 255, 0.6)" }}
                   />
                 </div>
 
                 <motion.button
                   type="submit"
                   disabled={sending || sent}
-                  className="w-full group relative inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-neon-cyan to-neon-blue text-dark-bg font-bold rounded-xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(6,182,212,0.3)] active:scale-[0.98] disabled:opacity-70"
+                  style={{ color: "#ffffff" }}
+                  className="w-full group relative inline-flex items-center justify-center gap-2 px-8 py-4 bg-gradient-to-r from-[#0866FF] to-[#00B8D4] font-bold rounded-xl overflow-hidden transition-all duration-300 hover:shadow-[0_0_30px_rgba(8,102,255,0.4)] active:scale-[0.98] disabled:opacity-70"
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.96 }}
                 >

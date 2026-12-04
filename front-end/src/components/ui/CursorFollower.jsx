@@ -30,13 +30,13 @@ export default function CursorFollower({ enabled = true }) {
       if (isClickable && dotRef.current) {
         dotRef.current.style.width = "40px";
         dotRef.current.style.height = "40px";
-        dotRef.current.style.borderColor = "rgba(6, 182, 212, 0.5)";
-        dotRef.current.style.backgroundColor = "rgba(6, 182, 212, 0.05)";
+        dotRef.current.style.borderColor = "rgba(8, 102, 255, 0.65)";
+        dotRef.current.style.backgroundColor = "rgba(8, 102, 255, 0.08)";
         isHoveringRef.current = true;
       } else if (dotRef.current) {
         dotRef.current.style.width = "16px";
         dotRef.current.style.height = "16px";
-        dotRef.current.style.borderColor = "rgba(6, 182, 212, 0.3)";
+        dotRef.current.style.borderColor = "rgba(0, 229, 255, 0.35)";
         dotRef.current.style.backgroundColor = "transparent";
         isHoveringRef.current = false;
       }

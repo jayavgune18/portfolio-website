@@ -1,298 +1,347 @@
-import { motion } from "framer-motion";
-import { FiBriefcase, FiAward, FiStar, FiCalendar, FiExternalLink } from "react-icons/fi";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  FiBriefcase,
+  FiCalendar,
+  FiExternalLink,
+  FiCheckCircle,
+  FiLayers,
+  FiChevronRight,
+} from "react-icons/fi";
+import SpotlightCard from "./ui/SpotlightCard";
+import maincraftsImg from "../assets/Maincrafts-Certificate-of-Internship.png";
+import jpmorganImg from "../assets/Software Engineering Job Simulation.png";
+import accentureImg from "../assets/Technology Consulting Job Simulation.png";
 
 const easeOut = [0.16, 1, 0.3, 1];
-const springPop = { type: "spring", stiffness: 250, damping: 15 };
-const springBounce = { type: "spring", stiffness: 400, damping: 12 };
 
 const experiences = [
   {
-    type: "internship",
-    title: "Web Developer Intern",
-    organization: "SaiKet Systems",
-    period: "Feb 2026 — Mar 2026",
+    id: "maincrafts",
+    category: "Internship",
+    title: "Full Stack Developer (MERN)",
+    organization: "Maincrafts Technology",
+    period: "Feb 2026 — Aug 2026",
+    location: "India",
+    image: maincraftsImg,
     description:
-      "Built reusable UI components and resolved complex frontend issues to improve usability and development efficiency.",
+      "Developed and optimized full-stack web applications for client projects, building responsive user interfaces, RESTful APIs, and collaborative development workflows using the MERN stack.",
     highlights: [
-      "Built 8+ reusable UI components using HTML5, CSS3, and JavaScript, reducing development time by 30%.",
-      "Resolved 15+ frontend issues through systematic testing and managed deployment workflows using Git.",
-      "Achieved consistent rendering across mobile, tablet, and desktop devices.",
+      "Engineered responsive interfaces for 3+ client projects using React.js, HTML5, CSS3, and Tailwind CSS, reducing page load time by 20%.",
+      "Built 5+ RESTful API endpoints using Node.js and Express.js for seamless frontend-backend data exchange.",
+      "Led Git-based version control for a 4-developer team, improving collaboration and reducing merge conflicts.",
+    ],
+    tech: [
+      "React.js",
+      "Node.js",
+      "Express.js",
+      "HTML5",
+      "CSS3",
+      "Tailwind CSS",
+      "Git",
+      "REST APIs",
     ],
     links: [
-      { text: "View Certificate", url: "/certificates/saiket_systems_internship_certificate.pdf" },
-      { text: "View Offer Letter", url: "/certificates/saiket_systems_offer_letter.pdf" }
+      {
+        text: "View Certificate",
+        url: "/certificates/Maincrafts-Certificate-of-Internship.pdf",
+      },
+      {
+        text: "View Offer Letter",
+        url: "/certificates/Maincrafts-Offer-Letter.pdf",
+      },
+      {
+        text: "Letter of Recommendation",
+        url: "/certificates/MaincraftsLetter-of-Recommendation.pdf",
+      },
     ],
   },
   {
-    type: "certification",
+    id: "jpmorgan",
+    category: "Industry Simulation",
     title: "Software Engineering Job Simulation",
     organization: "JPMorgan Chase & Co. (via Forage)",
     period: "Mar 2026",
-    image: "/src/assets/Software Engineering Job Simulation.png",
+    location: "Virtual Program",
+    image: jpmorganImg,
     description:
-      "Completed practical tasks mimicking real-world software development workflows, focusing on enterprise application development.",
+      "Completed practical backend engineering tasks modeled on enterprise financial software workflows, message streaming, and API integration.",
     highlights: [
-      "Integrated Kafka messaging and configured REST API controllers.",
-      "Completed H2 database integration and REST API integration.",
-      "Credential ID: GDfkE6ixoEDM4JKX2",
+      "Integrated Apache Kafka messaging pipelines and configured REST API controllers.",
+      "Completed H2 in-memory database setup and verified end-to-end REST API persistence.",
+      "Verified Credential ID: GDfkE6ixoEDM4JKX2",
     ],
+    tech: ["Java", "REST APIs", "Kafka", "H2 Database"],
     links: [
-      { text: "View Certificate", url: "/certificates/jpmorgan_chase_software_engineering.pdf" }
+      {
+        text: "View Certificate",
+        url: "/certificates/jpmorgan_chase_software_engineering.pdf",
+      },
     ],
   },
   {
-    type: "certification",
+    id: "accenture",
+    category: "Industry Simulation",
     title: "Technology Consulting Job Simulation",
     organization: "Accenture (via Forage)",
     period: "Feb 2026",
-    image: "/src/assets/Technology Consulting Job Simulation.png",
+    location: "Virtual Program",
+    image: accentureImg,
     description:
-      "Engaged in simulated consulting scenarios, analyzing business processes and designing technical solutions.",
+      "Engaged in simulated enterprise consulting scenarios analyzing business workflows, authoring agile specifications, and designing application architecture.",
     highlights: [
-      "Created agile user stories and requirements gathering documents.",
-      "Designed architecture for a voting application.",
-      "Prepared presentation materials for project kickoffs.",
-      "Credential ID: CG25LMAnkzLD5z2zj",
+      "Created agile user stories and structured requirements gathering documentation.",
+      "Designed technical system architecture for a scalable voting application.",
+      "Prepared executive presentation materials for project kickoff alignment. Credential ID: CG25LMAnkzLD5z2zj",
+    ],
+    tech: [
+      "System Architecture",
+      "Agile",
+      "User Stories",
+      "Technical Consulting",
     ],
     links: [
-      { text: "View Certificate", url: "/certificates/accenture_technology_consulting.pdf" }
-    ],
-  },
-  {
-    type: "certification",
-    title: "YUVA AI For All",
-    organization: "TCS iON & IndiaAI",
-    period: "Feb 2026",
-    image: "/src/assets/YUVA AI For All.png",
-    description:
-      "Completed structured training on artificial intelligence fundamentals, capabilities, and ethical standards.",
-    highlights: [
-      "Studied core concepts of machine learning, deep learning, and AI frameworks.",
-      "Explored AI ethics, data privacy, and the societal impact of intelligent systems.",
-    ],
-    links: [
-      { text: "View Certificate", url: "/certificates/YUVA%20AI%20For%20All.pdf" }
-    ],
-  },
-  {
-    type: "certification",
-    title: "Delta - Full Stack Web Development",
-    organization: "Certification Course",
-    period: "2025",
-    image: "/src/assets/Delta - Full Stack Web Development.png",
-    description:
-      "Built responsive web applications using the MERN Stack (MongoDB, Express.js, React.js, Node.js).",
-    links: [
-      { text: "View Certificate", url: "/certificates/Certificate-WebdDevelopment-JAY.pdf" }
-    ],
-  },
-  {
-    type: "certification",
-    title: "Alpha - Data Structures & Algorithms",
-    organization: "Certification Course",
-    period: "2024",
-    image: "/src/assets/Alpha - Data Structures & Algorithms.png",
-    description:
-      "Practiced problem-solving, time complexity analysis, and implementation of core data structures using Java.",
-    links: [
-      { text: "View Certificate", url: "/certificates/Certificate-DSA-JAY.pdf" }
+      {
+        text: "View Certificate",
+        url: "/certificates/accenture_technology_consulting.pdf",
+      },
     ],
   },
 ];
 
-const timelineVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.12 } },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, x: -40 },
-  visible: {
-    opacity: 1, x: 0,
-    transition: { duration: 0.6, ease: easeOut },
-  },
-};
-
-const typeIcons = {
-  internship: <FiBriefcase size={15} />,
-  certification: <FiAward size={15} />,
-  achievement: <FiStar size={15} />,
-};
-
-const typeColors = {
-  internship: "bg-neon-cyan/10 text-neon-cyan",
-  certification: "bg-neon-purple/10 text-neon-purple",
-  achievement: "bg-neon-pink/10 text-neon-pink",
-};
-
 export default function Experience() {
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const activeExp = experiences[selectedIndex];
+
   return (
     <section id="experience" className="section-spacing relative z-10">
       <div className="max-w-7xl mx-auto px-6">
+        {/* Section Header */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-14"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.7, ease: easeOut }}
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold font-outfit mb-4">
-            Experience & <span className="text-gradient">Achievements</span>
+          <p className="text-xs font-outfit font-bold uppercase tracking-[0.26em] text-[#0866FF] mb-3">
+            Career &amp; Simulations
+          </p>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold font-outfit mb-4 text-white">
+            Work <span className="text-gradient">Experience</span>
           </h2>
           <motion.div
-            className="w-24 h-1 bg-gradient-to-r from-neon-cyan to-neon-purple mx-auto rounded-full mb-6"
+            className="w-24 h-1 bg-gradient-to-r from-[#0866FF] to-[#00E5FF] mx-auto rounded-full mb-6"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: easeOut }}
           />
-          <p className="text-lg text-white/40 max-w-2xl mx-auto font-inter">
-            My professional journey, certifications, and key accomplishments.
+          <p className="text-base md:text-lg text-white/50 max-w-2xl mx-auto font-inter">
+            Hands-on internship experience and practical software engineering simulations.
           </p>
         </motion.div>
 
-        <div className="max-w-4xl mx-auto">
-          <motion.div
-            className="relative"
-            variants={timelineVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-          >
-            {/* Growing timeline line */}
-            <motion.div
-              className="absolute left-8 top-0 bottom-0 w-px bg-gradient-to-b from-neon-cyan via-neon-purple to-transparent"
-              initial={{ scaleY: 0 }}
-              whileInView={{ scaleY: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 1.5, ease: easeOut }}
-              style={{ originY: 0 }}
-            />
-
-            {experiences.map((exp, idx) => (
-              <motion.div
-                key={idx}
-                className="relative pl-20 pb-12 last:pb-0"
-                variants={itemVariants}
-              >
-                {/* Spring-loaded timeline dot */}
-                <motion.div
-                  className="absolute left-[26px] top-1 w-[15px] h-[15px] rounded-full bg-dark-bg border-2 border-neon-cyan flex items-center justify-center"
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
+        {/* Interactive Split Role Showcase */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          {/* Left Selector List */}
+          <div className="lg:col-span-5 space-y-3.5">
+            {experiences.map((exp, idx) => {
+              const isSelected = idx === selectedIndex;
+              return (
+                <motion.button
+                  key={exp.id}
+                  type="button"
+                  onClick={() => setSelectedIndex(idx)}
+                  initial={{ opacity: 0, x: -24 }}
+                  whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
-                  transition={{ ...springBounce, delay: idx * 0.12 + 0.3 }}
-                  whileHover={{ scale: 2, borderColor: "#38bdf8" }}
+                  transition={{ duration: 0.5, delay: idx * 0.08, ease: easeOut }}
+                  whileHover={{ x: 5 }}
+                  whileTap={{ scale: 0.99 }}
+                  className={`w-full text-left relative rounded-2xl p-5 transition-all duration-300 cursor-pointer overflow-hidden border ${isSelected
+                      ? "bg-[#07111C]/95 border-[#0866FF]/55 shadow-[0_0_28px_rgba(8,102,255,0.16)]"
+                      : "glass-panel border-white/[0.06] hover:border-[#0866FF]/35"
+                    }`}
                 >
-                  <motion.div
-                    className="w-1.5 h-1.5 rounded-full bg-neon-cyan"
-                    animate={{ scale: [1, 1.5, 1] }}
-                    transition={{ duration: 2, repeat: Infinity, ease: "easeInOut" }}
-                  />
-                </motion.div>
+                  {isSelected && (
+                    <motion.div
+                      layoutId="activeExperienceBar"
+                      className="absolute left-0 top-3 bottom-3 w-[3px] rounded-r-full bg-gradient-to-b from-[#00E5FF] to-[#0866FF]"
+                      transition={{ type: "spring", stiffness: 320, damping: 28 }}
+                    />
+                  )}
 
-                {/* Card with left content + right image */}
-                <motion.div
-                  className="glass-panel p-6 group hover:border-neon-cyan/20 transition-all duration-300"
-                  whileHover={{ y: -6, x: 6, scale: 1.01 }}
-                  transition={{ type: "spring", stiffness: 200, damping: 15 }}
-                >
-                  <div className="flex flex-col md:flex-row md:items-start gap-6">
-                    {/* Left Content */}
-                    <div className="flex-1">
-                      <div className="flex items-center gap-2 mb-3">
-                        <motion.div
-                          className={`w-8 h-8 rounded-lg flex items-center justify-center ${typeColors[exp.type]}`}
-                          whileHover={{ scale: 1.3, rotate: 10 }}
-                          transition={{ type: "spring", stiffness: 300 }}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span
+                          className={`inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest px-2.5 py-0.5 rounded-full border ${isSelected
+                              ? "bg-[#0866FF]/15 text-[#00E5FF] border-[#0866FF]/40"
+                              : "bg-white/[0.04] text-white/45 border-white/10"
+                            }`}
                         >
-                          {typeIcons[exp.type]}
-                        </motion.div>
-                        <span className="text-xs font-medium text-white/30 uppercase tracking-wider">
-                          {exp.type}
+                          {exp.category === "Internship" ? (
+                            <FiBriefcase size={10} />
+                          ) : (
+                            <FiLayers size={10} />
+                          )}
+                          {exp.category}
+                        </span>
+                        <span className="text-[11px] text-white/35 font-inter flex items-center gap-1">
+                          <FiCalendar size={11} />
+                          {exp.period}
                         </span>
                       </div>
 
-                      <h3 className="text-lg font-bold font-outfit text-white mb-1">{exp.title}</h3>
-                      <div className="flex items-center gap-2 mb-3 flex-wrap">
-                        <span className="text-sm text-neon-cyan/80">{exp.organization}</span>
-                        <span className="text-white/20">·</span>
-                        <div className="flex items-center gap-1 text-xs text-white/30">
-                          <FiCalendar size={12} />
-                          {exp.period}
-                        </div>
-                      </div>
-
-                      <p className="text-sm text-white/50 leading-relaxed mb-3 font-inter">
-                        {exp.description}
+                      <h3
+                        className={`text-base sm:text-lg font-bold font-outfit transition-colors ${isSelected ? "text-white" : "text-white/80"
+                          }`}
+                      >
+                        {exp.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-[#38BDF8]/80 font-inter mt-0.5">
+                        {exp.organization}
                       </p>
-
-                      {exp.highlights && (
-                        <ul className="space-y-1.5">
-                          {exp.highlights.map((h, i) => (
-                            <motion.li
-                              key={i}
-                              className="flex items-start gap-2 text-xs text-white/40 font-inter"
-                              initial={{ opacity: 0, x: -15 }}
-                              whileInView={{ opacity: 1, x: 0 }}
-                              viewport={{ once: true }}
-                              transition={{ delay: i * 0.1, duration: 0.4, ease: easeOut }}
-                            >
-                              <motion.span
-                                className="w-1.5 h-1.5 rounded-full bg-neon-cyan/50 mt-1.5 flex-shrink-0"
-                                whileHover={{ scale: 2.5, backgroundColor: "rgba(6, 182, 212, 1)" }}
-                                transition={{ type: "spring", stiffness: 400 }}
-                              />
-                              {h}
-                            </motion.li>
-                          ))}
-                        </ul>
-                      )}
-
-                      {exp.links && (
-                        <div className="flex flex-wrap gap-3 mt-4">
-                          {exp.links.map((link, idx) => (
-                            <motion.div
-                              key={idx}
-                              whileHover={{ scale: 1.02 }}
-                              whileTap={{ scale: 0.98 }}
-                            >
-                              <a
-                                href={link.url}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white/85 bg-white/[0.03] border border-white/5 rounded-lg hover:bg-white/[0.08] hover:text-white hover:border-neon-cyan/30 transition-all duration-300"
-                              >
-                                <FiExternalLink size={12} className="text-neon-cyan" />
-                                <span>{link.text}</span>
-                              </a>
-                            </motion.div>
-                          ))}
-                        </div>
-                      )}
                     </div>
 
-                    {/* Right Image */}
-                    {exp.image && (
-                      <div className="flex-shrink-0 w-full md:w-48 lg:w-56">
-                        <div className="relative h-36 md:h-40 rounded-xl overflow-hidden">
-                          <motion.img
-                            src={exp.image}
-                            alt={exp.title}
-                            loading="lazy"
-                            className="w-full h-full object-cover"
-                            whileHover={{ scale: 1.1 }}
-                            transition={{ duration: 0.6, ease: easeOut }}
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-dark-bg/40 via-transparent to-transparent" />
-                        </div>
-                      </div>
-                    )}
+                    <FiChevronRight
+                      size={18}
+                      className={`mt-1 flex-shrink-0 transition-all duration-300 ${isSelected
+                          ? "text-[#00E5FF] translate-x-0.5"
+                          : "text-white/25"
+                        }`}
+                    />
                   </div>
-                </motion.div>
+                </motion.button>
+              );
+            })}
+          </div>
+
+          {/* Right Detailed Showcase Panel */}
+          <div className="lg:col-span-7">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeExp.id}
+                initial={{ opacity: 0, y: 18 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.35, ease: easeOut }}
+              >
+                <SpotlightCard spotlightColor="rgba(8, 102, 255, 0.14)" size={420}>
+                  <div className="glass-panel p-6 sm:p-8 relative overflow-hidden">
+                    <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-[#0866FF] via-[#00E5FF] to-transparent" />
+
+                    {/* Top Header */}
+                    <div className="flex flex-wrap items-start justify-between gap-4 mb-5">
+                      <div>
+                        <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-widest text-[#00E5FF] mb-2">
+                          <FiBriefcase size={12} />
+                          {activeExp.category} · {activeExp.location}
+                        </span>
+                        <h3 className="text-2xl sm:text-3xl font-bold font-outfit text-white">
+                          {activeExp.title}
+                        </h3>
+                        <p className="text-sm sm:text-base font-medium text-[#38BDF8] mt-1 font-inter">
+                          {activeExp.organization}
+                        </p>
+                      </div>
+
+                      <div className="px-3.5 py-1.5 rounded-full bg-[#0866FF]/12 border border-[#0866FF]/35 text-xs font-medium text-white/80 font-inter flex items-center gap-1.5">
+                        <FiCalendar size={12} className="text-[#00E5FF]" />
+                        {activeExp.period}
+                      </div>
+                    </div>
+
+                    {/* Description */}
+                    <p className="text-sm sm:text-base text-white/60 leading-relaxed mb-6 font-inter">
+                      {activeExp.description}
+                    </p>
+
+                    {/* Key Contributions */}
+                    <div className="mb-6">
+                      <p className="text-[11px] uppercase tracking-[0.2em] text-white/35 font-semibold mb-3 font-inter">
+                        Key Contributions
+                      </p>
+                      <ul className="space-y-2.5">
+                        {activeExp.highlights.map((item, idx) => (
+                          <motion.li
+                            key={idx}
+                            initial={{ opacity: 0, x: -14 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ duration: 0.35, delay: 0.06 + idx * 0.07, ease: easeOut }}
+                            className="flex items-start gap-2.5 text-xs sm:text-sm text-white/70 font-inter leading-relaxed"
+                          >
+                            <FiCheckCircle
+                              size={15}
+                              className="text-[#00E5FF] flex-shrink-0 mt-0.5"
+                            />
+                            <span>{item}</span>
+                          </motion.li>
+                        ))}
+                      </ul>
+                    </div>
+
+                    {/* Tech / Competencies */}
+                    <div className="flex flex-wrap gap-2 mb-6">
+                      {activeExp.tech.map((t, idx) => (
+                        <motion.span
+                          key={t}
+                          initial={{ opacity: 0, scale: 0.85 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          transition={{ duration: 0.28, delay: 0.14 + idx * 0.035, ease: easeOut }}
+                          whileHover={{ y: -2, borderColor: "rgba(0, 229, 255, 0.5)" }}
+                          className="px-3 py-1 rounded-lg text-xs font-medium bg-[#0866FF]/10 border border-[#0866FF]/25 text-white/80 font-inter transition-colors cursor-default"
+                        >
+                          {t}
+                        </motion.span>
+                      ))}
+                    </div>
+
+                    {/* Document Preview & Links */}
+                    <div className="pt-5 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      {activeExp.image && (
+                        <div className="flex items-center gap-3 group/doc">
+                          <div className="w-20 h-14 rounded-lg overflow-hidden border border-white/10 flex-shrink-0">
+                            <img
+                              src={activeExp.image}
+                              alt={activeExp.title}
+                              className="w-full h-full object-cover group-hover/doc:scale-110 transition-transform duration-500"
+                            />
+                          </div>
+                          <div>
+                            <p className="text-xs font-semibold text-white/80 font-inter">
+                              Verified Document
+                            </p>
+                            <p className="text-[11px] text-white/40 font-inter">
+                              Official PDF proof available
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap gap-2.5">
+                        {activeExp.links.map((link) => (
+                          <motion.a
+                            key={link.text}
+                            href={link.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            whileHover={{ scale: 1.04, y: -1 }}
+                            whileTap={{ scale: 0.96 }}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold rounded-full bg-white/[0.04] border border-white/15 text-white hover:border-[#0866FF]/70 hover:bg-[#0866FF]/15 hover:shadow-[0_0_20px_rgba(8,102,255,0.28)] transition-all duration-300"
+                          >
+                            <FiExternalLink size={12} className="text-[#00E5FF]" />
+                            <span>{link.text}</span>
+                          </motion.a>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </SpotlightCard>
               </motion.div>
-            ))}
-          </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>

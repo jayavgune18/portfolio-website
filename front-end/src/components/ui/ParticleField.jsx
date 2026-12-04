@@ -74,7 +74,7 @@ export default function ParticleField({ className = "" }) {
         // Draw particle
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(6, 182, 212, ${p.opacity})`;
+        ctx.fillStyle = `rgba(0, 229, 255, ${p.opacity * 0.65})`;
         ctx.fill();
 
         // Connections
@@ -87,8 +87,8 @@ export default function ParticleField({ className = "" }) {
             ctx.beginPath();
             ctx.moveTo(p.x, p.y);
             ctx.lineTo(p2.x, p2.y);
-            const alpha = (1 - dist2 / CONNECTION_DISTANCE) * 0.15;
-            ctx.strokeStyle = `rgba(99, 102, 241, ${alpha})`;
+            const alpha = (1 - dist2 / CONNECTION_DISTANCE) * 0.14;
+            ctx.strokeStyle = `rgba(8, 102, 255, ${alpha})`;
             ctx.lineWidth = 0.5;
             ctx.stroke();
           }

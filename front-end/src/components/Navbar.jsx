@@ -3,24 +3,44 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-scroll";
 import { FiMenu, FiX } from "react-icons/fi";
-import ThemeToggle from "./ThemeToggle";
 
 const navItems = [
-  { name: "Home", to: "home" },
-  { name: "About", to: "about" },
-  { name: "Skills", to: "skills" },
-  { name: "Projects", to: "projects" },
-  { name: "Experience", to: "experience" },
-  { name: "Contact", to: "contact" },
+  { name: "HOME", to: "home" },
+  { name: "ABOUT", to: "about" },
+  { name: "SKILLS", to: "skills" },
+  { name: "PROJECTS", to: "projects" },
+  { name: "EXPERIENCE", to: "experience" },
+  { name: "CERTIFICATES", to: "certifications" },
+  { name: "CONTACT", to: "contact" },
 ];
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [activeSection, setActiveSection] = useState("home");
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      const scrollY = window.scrollY;
+      setScrolled(scrollY > 50);
+
+      if (scrollY < 180) {
+        setActiveSection("home");
+        return;
+      }
+
+      const probe = scrollY + window.innerHeight * 0.35;
+      for (let i = navItems.length - 1; i >= 0; i--) {
+        const el = document.getElementById(navItems[i].to);
+        if (el && el.offsetTop <= probe) {
+          setActiveSection(navItems[i].to);
+          break;
+        }
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
@@ -38,59 +58,69 @@ export default function Navbar() {
       <motion.nav
         className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ${
           scrolled
-            ? "bg-dark-bg/70 backdrop-blur-xl border-b border-white/5 shadow-lg shadow-black/5 navbar-scrolled"
+            ? "bg-[#02060B]/80 backdrop-blur-xl border-b border-white/5 shadow-lg shadow-black/20 navbar-scrolled"
             : "bg-transparent"
         }`}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
+        initial={{ y: -80, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.6, ease: "easeOut" }}
       >
-        <div className="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-          {/* Logo */}
+        <div className="max-w-7xl mx-auto px-6 sm:px-10 lg:px-14 h-20 flex items-center justify-between">
+          {/* Logo - clean subtle presence on scroll, hidden on desktop top to match minimal hero */}
           <Link
             to="home"
             smooth={true}
             duration={500}
-            className="relative group cursor-pointer"
+            className={`relative group cursor-pointer transition-opacity duration-300 ${
+              scrolled ? "opacity-100" : "opacity-100 md:opacity-0 md:pointer-events-none"
+            }`}
           >
-            <span className="text-3xl font-outfit font-bold tracking-tight">
-              <span className="text-gradient">J</span>
+            <span className="text-2xl font-outfit font-bold tracking-tight">
+              <span className="text-[#0866FF]">J</span>
               <span className="text-white/30 navbar-logo-dot">.</span>
-              <span className="text-white/80 navbar-logo-text">A</span>
+              <span className="text-white/85 navbar-logo-text">A</span>
             </span>
-            <div className="absolute -bottom-1 left-0 w-full h-[2px] bg-gradient-to-r from-neon-cyan to-neon-purple scale-x-0 group-hover:scale-x-100 transition-transform origin-left" />
           </Link>
 
-          {/* Desktop Nav */}
-          <div className="hidden md:flex items-center gap-1">
-            <div className="glass-panel flex items-center gap-1 px-2 py-1.5 rounded-full">
-              {navItems.map((item) => (
-                <Link
-                  key={item.name}
-                  to={item.to}
-                  smooth={true}
-                  duration={500}
-                  spy={true}
-                  offset={-80}
-                  activeClass="text-neon-cyan bg-white/5 navbar-link-active"
-                  className="px-4 py-2 text-sm text-white/60 hover:text-white rounded-full cursor-pointer transition-all duration-300 font-inter navbar-link"
-                >
-                  {item.name}
-                </Link>
-              ))}
+          {/* Desktop Nav - minimal right-aligned uppercase items with glowing blue active pill */}
+          <div className="flex items-center gap-4">
+            <div className="hidden md:flex items-center gap-2 lg:gap-4">
+              {navItems.map((item) => {
+                const isActive = activeSection === item.to;
+                return (
+                  <Link
+                    key={item.name}
+                    to={item.to}
+                    smooth={true}
+                    duration={500}
+                    offset={item.to === "home" ? 0 : -72}
+                    onClick={() => setActiveSection(item.to)}
+                    className={`relative px-4 py-1.5 text-[11px] font-semibold tracking-[0.18em] uppercase rounded-full cursor-pointer transition-colors duration-300 font-inter ${
+                      isActive
+                        ? "text-white navbar-link-active"
+                        : "text-white/55 hover:text-white navbar-link"
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="navbarActivePill"
+                        transition={{ type: "spring", stiffness: 360, damping: 30 }}
+                        className="absolute inset-0 rounded-full bg-[#0866FF]/18 border border-[#0866FF]/55 shadow-[0_0_20px_rgba(8,102,255,0.38)] -z-10"
+                      />
+                    )}
+                    {item.name}
+                  </Link>
+                );
+              })}
             </div>
-          </div>
 
-          {/* Right side */}
-          <div className="flex items-center gap-3">
-            <ThemeToggle />
-              <button
-                className="md:hidden text-white/80 hover:text-white navbar-hamburger"
-                onClick={() => setMenuOpen(true)}
-                aria-label="Open menu"
-              >
-                <FiMenu size={24} />
-              </button>
+            <button
+              className="md:hidden text-white/80 hover:text-white navbar-hamburger"
+              onClick={() => setMenuOpen(true)}
+              aria-label="Open menu"
+            >
+              <FiMenu size={24} />
+            </button>
           </div>
         </div>
       </motion.nav>

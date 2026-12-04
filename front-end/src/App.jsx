@@ -7,16 +7,16 @@ import About from "./components/About";
 import Skills from "./components/Skills";
 import Projects from "./components/Projects";
 import Experience from "./components/Experience";
+import Certifications from "./components/Certifications";
 import GitHubStats from "./components/GitHubStats";
 import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import ScrollProgress from "./components/ScrollProgress";
 import BackToTop from "./components/BackToTop";
-import { ThemeProvider } from "./hooks/useTheme";
 
 function App() {
   return (
-    <ThemeProvider>
+    <>
       <Helmet>
         <html className="dark" />
         <meta name="description" content="Full Stack Developer specializing in MERN stack. Building modern, performant web applications with React, Node.js, and MongoDB. Open to full-time opportunities." />
@@ -33,6 +33,7 @@ function App() {
           <Skills />
           <Projects />
           <Experience />
+          <Certifications />
           <GitHubStats />
           <Contact />
         </main>
@@ -40,7 +41,7 @@ function App() {
         <Footer />
         <BackToTop />
       </div>
-    </ThemeProvider>
+    </>
   );
 }
 

@@ -23,22 +23,30 @@ export default function Footer() {
           </div>
 
           {/* Links */}
-          <div className="flex items-center gap-6 text-sm">
-            {["Home", "About", "Skills", "Projects", "Contact"].map((link) => (
+          <div className="flex flex-wrap justify-center items-center gap-5 text-sm">
+            {[
+              { label: "Home", href: "#home" },
+              { label: "About", href: "#about" },
+              { label: "Skills", href: "#skills" },
+              { label: "Projects", href: "#projects" },
+              { label: "Experience", href: "#experience" },
+              { label: "Certificates", href: "#certifications" },
+              { label: "Contact", href: "#contact" },
+            ].map((link) => (
               <a
-                key={link}
-                href={`#${link.toLowerCase()}`}
-                className="text-white/30 hover:text-white/60 transition-colors font-inter"
+                key={link.label}
+                href={link.href}
+                className="text-white/40 hover:text-[#00E5FF] transition-colors font-inter"
               >
-                {link}
+                {link.label}
               </a>
             ))}
           </div>
 
           {/* Copyright */}
           <div className="flex items-center gap-4">
-            <p className="text-xs text-white/20 font-inter flex items-center gap-1">
-              © 2026 Made with <FiHeart size={12} className="text-neon-pink" /> by Jay Avgune
+            <p className="text-xs text-white/30 font-inter flex items-center gap-1">
+              © 2026 Made with <FiHeart size={12} className="text-[#0866FF]" /> by Jay Avgune
             </p>
 
             {/* Back to top */}

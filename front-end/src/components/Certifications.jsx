@@ -1,19 +1,30 @@
-import React from "react";
-import { motion } from "framer-motion";
-import { FiAward, FiExternalLink, FiCalendar, FiBriefcase } from "react-icons/fi";
+import { useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { FiAward, FiExternalLink, FiCalendar, FiShield } from "react-icons/fi";
 import SpotlightCard from "./ui/SpotlightCard";
-import audioManager from "../lib/audioManager";
+import jpmorganImg from "../assets/Software Engineering Job Simulation.png";
+import accentureImg from "../assets/Technology Consulting Job Simulation.png";
+import yuvaAiImg from "../assets/YUVA AI For All.png";
+import deltaImg from "../assets/Delta - Full Stack Web Development.png";
+import alphaImg from "../assets/Alpha - Data Structures & Algorithms.png";
+import saiketImg from "../assets/SaiKet Systems Certificate.png";
+import maincraftsCertImg from "../assets/Maincrafts-Certificate-of-Internship.png";
+import maincraftsLorImg from "../assets/MaincraftsLetter-of-Recommendation.png";
+
+const easeOut = [0.16, 1, 0.3, 1];
+
+const categories = ["All", "Internship", "Industry Simulations", "Full Stack & DSA", "AI & Emerging Tech"];
 
 const certifications = [
+
   {
     id: 1,
     title: "Software Engineering Job Simulation",
     issuer: "JPMorgan Chase & Co. (via Forage)",
     date: "Mar 2026",
-    tag: "Engineering",
-    color: "rgba(0, 229, 255, 0.1)",
-    iconBg: "bg-blue-500/10",
-    iconColor: "text-blue-400",
+    category: "Industry Simulations",
+    credentialId: "GDfkE6ixoEDM4JKX2",
+    image: jpmorganImg,
     link: "/certificates/jpmorgan_chase_software_engineering.pdf",
   },
   {
@@ -21,10 +32,9 @@ const certifications = [
     title: "Technology Consulting Job Simulation",
     issuer: "Accenture (via Forage)",
     date: "Feb 2026",
-    tag: "Consulting",
-    color: "rgba(139, 92, 246, 0.1)",
-    iconBg: "bg-purple-500/10",
-    iconColor: "text-purple-400",
+    category: "Industry Simulations",
+    credentialId: "CG25LMAnkzLD5z2zj",
+    image: accentureImg,
     link: "/certificates/accenture_technology_consulting.pdf",
   },
   {
@@ -32,149 +42,181 @@ const certifications = [
     title: "YUVA AI For All",
     issuer: "TCS iON & IndiaAI",
     date: "Feb 2026",
-    tag: "AI/ML",
-    color: "rgba(52, 211, 153, 0.1)",
-    iconBg: "bg-emerald-500/10",
-    iconColor: "text-emerald-400",
+    category: "AI & Emerging Tech",
+    credentialId: null,
+    image: yuvaAiImg,
     link: "/certificates/YUVA AI For All.pdf",
   },
   {
     id: 4,
     title: "Delta - Full Stack Web Development",
-    issuer: "Certification Course",
+    issuer: "MERN Stack Specialization",
     date: "2025",
-    tag: "Full Stack",
-    color: "rgba(0, 229, 255, 0.1)",
-    iconBg: "bg-cyan-500/10",
-    iconColor: "text-cyan-400",
+    category: "Full Stack & DSA",
+    credentialId: null,
+    image: deltaImg,
     link: "/certificates/Certificate-WebdDevelopment-JAY.pdf",
   },
   {
     id: 5,
     title: "Alpha - Data Structures & Algorithms",
-    issuer: "Certification Course",
+    issuer: "Java & Problem Solving",
     date: "2024",
-    tag: "Algorithms",
-    color: "rgba(251, 191, 36, 0.1)",
-    iconBg: "bg-yellow-500/10",
-    iconColor: "text-yellow-400",
+    category: "Full Stack & DSA",
+    credentialId: null,
+    image: alphaImg,
     link: "/certificates/Certificate-DSA-JAY.pdf",
   },
 ];
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.1 }
-  }
-};
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] }
-  }
-};
-
 export default function Certifications() {
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filteredCerts =
+    activeCategory === "All"
+      ? certifications
+      : certifications.filter((c) => c.category === activeCategory);
+
   return (
     <section id="certifications" className="section-spacing relative z-10">
       <div className="max-w-7xl mx-auto px-6">
         {/* Section Header */}
         <motion.div
-          className="text-center mb-16"
+          className="text-center mb-12"
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 0.7, ease: easeOut }}
         >
-          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold font-outfit mb-4">
-            Certifications &amp; <span className="text-gradient">Credentials</span>
+          <p className="text-xs font-outfit font-bold uppercase tracking-[0.26em] text-[#0866FF] mb-3">
+            Verified Credentials
+          </p>
+          <h2 className="text-4xl md:text-5xl lg:text-6xl font-bold font-outfit mb-4 text-white">
+            Certificates &amp; <span className="text-gradient">Credentials</span>
           </h2>
           <motion.div
-            className="w-24 h-1 bg-gradient-to-r from-neon-purple to-neon-pink mx-auto rounded-full mb-6"
+            className="w-24 h-1 bg-gradient-to-r from-[#0866FF] to-[#00E5FF] mx-auto rounded-full mb-6"
             initial={{ scaleX: 0 }}
             whileInView={{ scaleX: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.8, ease: easeOut }}
           />
-          <p className="text-lg text-white/40 max-w-2xl mx-auto font-inter">
-            Verified qualifications and specializations completed to build my industry readiness.
+          <p className="text-base md:text-lg text-white/50 max-w-2xl mx-auto font-inter">
+            Verified technical certifications, job simulations, and internship credentials.
           </p>
         </motion.div>
 
-        {/* Certifications Grid */}
-        <motion.div
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-50px" }}
-        >
-          {certifications.map((cert) => (
-            <motion.div
-              key={cert.id}
-              variants={cardVariants}
-              whileHover={{ y: -6 }}
-              transition={{ duration: 0.3 }}
-              className="relative"
-            >
-              <SpotlightCard spotlightColor={cert.color} size={300}>
-                <div className="glass-panel p-6 group relative overflow-hidden flex flex-col justify-between h-full min-h-[220px]">
-                  {/* Subtle dynamic background glow */}
-                  <div
-                    className="absolute -top-20 -right-20 w-40 h-40 rounded-full blur-3xl opacity-0 group-hover:opacity-60 transition-opacity duration-500 pointer-events-none"
-                    style={{ background: `radial-gradient(circle, ${cert.color}, transparent)` }}
+        {/* Category Filter Tabs */}
+        <div className="flex flex-wrap justify-center gap-2.5 mb-12">
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat;
+            return (
+              <motion.button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`relative px-4 py-2 rounded-full text-xs sm:text-sm font-medium font-inter transition-colors duration-300 cursor-pointer ${isActive
+                    ? "text-white"
+                    : "glass-panel text-white/55 hover:text-white hover:border-[#0866FF]/30"
+                  }`}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="certsActiveTab"
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 rounded-full bg-[#0866FF]/18 border border-[#0866FF]/55 shadow-[0_0_22px_rgba(8,102,255,0.32)] -z-10"
                   />
+                )}
+                {cat}
+              </motion.button>
+            );
+          })}
+        </div>
 
-                  <div>
-                    {/* Top Row: Icon + Tag */}
-                    <div className="flex items-start justify-between mb-4">
-                      <div className={`p-3 ${cert.iconBg} border border-white/[0.06] rounded-xl flex items-center justify-center`}>
-                        <FiAward size={26} className={cert.iconColor} />
-                      </div>
-                      <span className="text-[10px] font-bold uppercase tracking-widest text-white/40 px-2.5 py-1 rounded-full bg-white/[0.03] border border-white/[0.06]">
-                        {cert.tag}
+        {/* Certificates Grid */}
+        <motion.div
+          layout
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredCerts.map((cert, idx) => (
+              <motion.div
+                key={cert.id}
+                layout
+                initial={{ opacity: 0, y: 24, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.94 }}
+                transition={{ duration: 0.42, delay: idx * 0.05, ease: easeOut }}
+                whileHover={{ y: -8 }}
+                className="relative"
+              >
+                <SpotlightCard spotlightColor="rgba(8, 102, 255, 0.16)" size={340}>
+                  <div className="glass-panel group overflow-hidden flex flex-col justify-between h-full">
+                    {/* Certificate Preview Image */}
+                    <div className="relative h-44 overflow-hidden bg-[#07111C]">
+                      <img
+                        src={cert.image}
+                        alt={cert.title}
+                        loading="lazy"
+                        className="w-full h-full object-cover object-top group-hover:scale-110 transition-transform duration-700 ease-out"
+                      />
+                      {/* Hover light sheen */}
+                      <div className="absolute inset-0 -translate-x-full group-hover:translate-x-[200%] transition-transform duration-1000 ease-out bg-gradient-to-r from-transparent via-white/15 to-transparent -skew-x-12 pointer-events-none" />
+                      <div
+                        className="absolute inset-0 pointer-events-none"
+                        style={{
+                          background:
+                            "linear-gradient(to top, rgba(7,17,28,0.95) 0%, rgba(7,17,28,0.25) 55%, transparent 100%)",
+                        }}
+                      />
+                      <span className="absolute top-3 left-3 inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full bg-[#02060B]/80 backdrop-blur-md border border-[#0866FF]/40 text-[#00E5FF]">
+                        <FiAward size={11} />
+                        {cert.category}
                       </span>
                     </div>
 
-                    {/* Cert Title & Issuer */}
-                    <h3 className="text-lg font-bold font-outfit text-white leading-snug group-hover:text-neon-cyan transition-colors">
-                      {cert.title}
-                    </h3>
-                    <p className="text-sm text-white/50 font-inter mt-1.5 flex items-center gap-1.5">
-                      <FiBriefcase size={13} className="text-white/30" />
-                      {cert.issuer}
-                    </p>
-                  </div>
+                    {/* Details */}
+                    <div className="p-5 flex-1 flex flex-col justify-between">
+                      <div>
+                        <h3 className="text-lg font-bold font-outfit text-white leading-snug group-hover:text-[#38BDF8] transition-colors">
+                          {cert.title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-white/55 font-inter mt-1.5">
+                          {cert.issuer}
+                        </p>
+                        {cert.credentialId && (
+                          <p className="text-[11px] font-mono text-[#00E5FF]/75 mt-2 inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-[#0866FF]/10 border border-[#0866FF]/20">
+                            <FiShield size={11} />
+                            ID: {cert.credentialId}
+                          </p>
+                        )}
+                      </div>
 
-                  {/* Date & Action */}
-                  <div className="flex items-center justify-between mt-6 pt-4 border-t border-white/5">
-                    <span className="text-xs text-white/30 font-inter flex items-center gap-1.5">
-                      <FiCalendar size={13} />
-                      {cert.date}
-                    </span>
+                      <div className="flex items-center justify-between mt-5 pt-4 border-t border-white/10">
+                        <span className="text-xs text-white/40 font-inter flex items-center gap-1.5">
+                          <FiCalendar size={12} className="text-[#0866FF]" />
+                          {cert.date}
+                        </span>
 
-                    <motion.a
-                      href={cert.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() => audioManager.playClick()}
-                      onMouseEnter={() => audioManager.playHover()}
-                      className="flex items-center gap-1 text-xs text-neon-cyan hover:text-white transition-colors cursor-pointer font-semibold"
-                      whileHover={{ x: 3 }}
-                    >
-                      View
-                      <FiExternalLink size={12} />
-                    </motion.a>
+                        <motion.a
+                          href={cert.link}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          whileHover={{ scale: 1.05, x: 2 }}
+                          whileTap={{ scale: 0.95 }}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] border border-white/15 text-white hover:border-[#0866FF]/70 hover:bg-[#0866FF]/15 hover:shadow-[0_0_16px_rgba(8,102,255,0.25)] transition-all duration-300"
+                        >
+                          <span>View PDF</span>
+                          <FiExternalLink size={12} className="text-[#00E5FF]" />
+                        </motion.a>
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </SpotlightCard>
-            </motion.div>
-          ))}
+                </SpotlightCard>
+              </motion.div>
+            ))}
+          </AnimatePresence>
         </motion.div>
       </div>
     </section>

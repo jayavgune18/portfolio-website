@@ -33,9 +33,9 @@ const projects = [
   },
   {
     id: 2,
-    title: "SPPU SmartPrep AI",
+    title: "SmartPrep AI",
     description:
-      "AI-powered exam preparation platform for SPPU engineering students featuring previous year question paper analysis, repeated question prediction, AI-generated model answers, mock tests, and personalized AI tutoring.",
+      "AI-powered exam preparation platform for engineering students featuring previous year question paper analysis, repeated question prediction, AI-generated model answers, mock tests, and personalized AI tutoring.",
     image: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&q=80",
     tags: ["React.js", "Node.js", "Express.js", "MongoDB", "Gemini API", "Razorpay", "JWT"],
     category: "AI/ML",
@@ -152,21 +152,31 @@ export default function Projects() {
 
         {/* Category Filter */}
         <div className="flex flex-wrap justify-center gap-3 mb-12">
-          {categories.map((cat) => (
-            <motion.button
-              key={cat}
-              onClick={() => setActiveCategory(cat)}
-              className={`px-5 py-2.5 rounded-full text-sm font-medium font-inter transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-neon-cyan/50 ${activeCategory === cat
-                ? "bg-gradient-to-r from-neon-cyan/20 to-neon-purple/20 text-white border border-neon-cyan/30"
-                : "glass-panel text-white/50 hover:text-white hover:border-white/20"
+          {categories.map((cat) => {
+            const isActive = activeCategory === cat;
+            return (
+              <motion.button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`relative px-5 py-2.5 rounded-full text-sm font-medium font-inter transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-[#0866FF]/50 cursor-pointer ${
+                  isActive
+                    ? "text-white"
+                    : "glass-panel text-white/50 hover:text-white hover:border-[#0866FF]/30"
                 }`}
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.92 }}
-              layout
-            >
-              {cat}
-            </motion.button>
-          ))}
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.94 }}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="projectsActiveTab"
+                    transition={{ type: "spring", stiffness: 360, damping: 28 }}
+                    className="absolute inset-0 rounded-full bg-[#0866FF]/18 border border-[#0866FF]/55 shadow-[0_0_22px_rgba(8,102,255,0.32)] -z-10"
+                  />
+                )}
+                {cat}
+              </motion.button>
+            );
+          })}
         </div>
 
         {/* Projects Grid */}
@@ -187,13 +197,13 @@ export default function Projects() {
                 whileHover={{ y: -10, scale: 1.01 }}
                 transition={{ type: "spring", stiffness: 200, damping: 15 }}
               >
-                <SpotlightCard spotlightColor={`${project.color.split(" ")[1] || "#06b6d4"}15`} size={350}>
+                <SpotlightCard spotlightColor="rgba(8, 102, 255, 0.14)" size={350}>
                   <div className="glass-panel overflow-hidden project-card">
                     {/* Spotlight Gradient Overlay */}
                     <motion.div
-                      className="absolute -inset-20 opacity-0 group-hover:opacity-30 transition-opacity duration-700 pointer-events-none"
+                      className="absolute -inset-20 opacity-0 group-hover:opacity-25 transition-opacity duration-700 pointer-events-none"
                       style={{
-                        background: `radial-gradient(circle at 50% 0%, ${project.color.split(" ")[1] || "#06b6d4"}, transparent 60%)`,
+                        background: "radial-gradient(circle at 50% 0%, rgba(8, 102, 255, 0.45), transparent 60%)",
                       }}
                     />
 
